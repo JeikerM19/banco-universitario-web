@@ -1,0 +1,2661 @@
+{
+  "info": {
+    "_postman_id": "627ef0ba-effb-4dc4-a84c-80857cc31684",
+    "name": "Bank-service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56746491",
+    "_collection_link": "https://go.postman.co/collection/9037279-627ef0ba-effb-4dc4-a84c-80857cc31684?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Client",
+      "item": [
+        {
+          "name": "Public endpoints",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"first_name\": \"Jorge\",\r\n    \"last_name\": \"Chiquin\",\r\n    \"document_number\": \"26141319\",\r\n    \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\r\n    \"phone_number\": \"+584245186631\",\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"password\": \"Abc123456789!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{API_URL}}/v1/public/client/user/register",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "public",
+                    "client",
+                    "user",
+                    "register"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "New user",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"first_name\": \"Jorge\",\r\n    \"last_name\": \"Chiquin\",\r\n    \"document_number\": \"26141319\",\r\n    \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\r\n    \"phone_number\": \"+584245186631\",\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"password\": \"Abc123456789!\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/register",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 14 Jul 2023 01:02:30 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "285"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Usuario registrado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"01689296550771014900\",\n        \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\n        \"document_number\": \"26141319\",\n        \"email\": \"jorgechiquinv@gmail.com\",\n        \"first_name\": \"Jorge\",\n        \"last_name\": \"Chiquin\",\n        \"phone_number\": \"+584245186631\"\n    }\n}"
+                },
+                {
+                  "name": "Duplicated user",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"first_name\": \"Jorge\",\r\n    \"last_name\": \"Chiquin\",\r\n    \"document_number\": \"26141319\",\r\n    \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\r\n    \"phone_number\": \"+584245186631\",\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"password\": \"Abc123456789!\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/register",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 14 Jul 2023 01:02:47 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "143"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Ya existe un usuario registrado con esos datos\",\n    \"errors\": [\n        {\n            \"error\": \"Ya existe un usuario registrado con esos datos\"\n        }\n    ],\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "Login",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "es",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"elon@gmail.com\",\r\n    \"password\": \"12345678\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{API_URL}}/v1/public/client/user/login",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "public",
+                    "client",
+                    "user",
+                    "login"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Successful login",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"password\": \"Abc123456789!\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/login",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 14 Jul 2023 01:03:23 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "420"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Usuario logueado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"01689296550771014900\",\n        \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\n        \"document_number\": \"26141319\",\n        \"email\": \"jorgechiquinv@gmail.com\",\n        \"first_name\": \"Jorge\",\n        \"jwt\": \"***************\",\n        \"last_name\": \"Chiquin\",\n        \"phone_number\": \"+584245186631\"\n    }\n}"
+                },
+                {
+                  "name": "Wrong credentials",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"password\": \"12345678\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/login",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 14 Jul 2023 01:04:53 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "145"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Usuario no autorizado, credenciales incorrectas\",\n    \"errors\": [\n        {\n            \"error\": \"Usuario no autorizado, credenciales incorrectas\"\n        }\n    ],\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "Ping",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{API_URL}}/ping",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "ping"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Successful response",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/ping",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "ping"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 13 Jul 2023 23:52:54 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "115"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"OK\",\n    \"errors\": [],\n    \"data\": {\n        \"service\": \"bank-service is online\",\n        \"datetime\": \"2023-07-13T23:52:54.5921704Z\"\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Forgot password",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{API_URL}}/v1/public/client/user/forgot-password",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "public",
+                    "client",
+                    "user",
+                    "forgot-password"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/forgot-password",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "forgot-password"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 13 May 2026 10:16:57 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "99"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Si el correo existe, se enviará un código de recuperación\",\n    \"errors\": [],\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "Reset password",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"code\": \"209353\",\r\n    \"new_password\": \"1234567890\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{API_URL}}/v1/public/client/user/reset-password",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "public",
+                    "client",
+                    "user",
+                    "reset-password"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"code\": \"209353\",\r\n    \"new_password\": \"1234567890\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/reset-password",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "reset-password"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 13 May 2026 10:27:00 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "74"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Contraseña restablecida con éxito\",\n    \"errors\": [],\n    \"data\": null\n}"
+                },
+                {
+                  "name": "Expired or used code",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jorgechiquinv@gmail.com\",\r\n    \"code\": \"759051\",\r\n    \"new_password\": \"1234567890\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/public/client/user/reset-password",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "public",
+                        "client",
+                        "user",
+                        "reset-password"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 13 May 2026 10:20:37 GMT"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "151"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"El código de recuperación es inválido o expiró\",\n    \"errors\": [\n        {\n            \"error\": \"El código de recuperación es inválido o expiró\"\n        }\n    ],\n    \"data\": null\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Private endpoints",
+          "item": [
+            {
+              "name": "User",
+              "item": [
+                {
+                  "name": "Who am I",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/user/whoami",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "user",
+                        "whoami"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/whoami",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "whoami"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:05:32 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "283"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Usuario validado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"01689296550771014900\",\n        \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\n        \"document_number\": \"26141319\",\n        \"email\": \"jorgechiquinv@gmail.com\",\n        \"first_name\": \"Jorge\",\n        \"last_name\": \"Chiquin\",\n        \"phone_number\": \"+584245186631\"\n    }\n}"
+                    },
+                    {
+                      "name": "Invalid JWT",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/whoami",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "whoami"
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:06:02 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "145"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Usuario no autorizado, credenciales incorrectas\",\n    \"errors\": [\n        {\n            \"error\": \"Usuario no autorizado, credenciales incorrectas\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Get Balance",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/user/balance",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "user",
+                        "balance"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/balance",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "balance"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:06:43 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "121"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Balance obtenido con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"balance\": 5000,\n        \"last_time\": \"2023-07-14T01:06:43.8227276Z\"\n    }\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Find user by account number",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/user/account/:account_number",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "user",
+                        "account",
+                        ":account_number"
+                      ],
+                      "variable": [
+                        {
+                          "key": "account_number",
+                          "value": "34567890123456789012",
+                          "description": "Required, account number to search"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/account/:account_number",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "account",
+                            ":account_number"
+                          ],
+                          "variable": [
+                            {
+                              "key": "account_number",
+                              "value": "34567890123456789012",
+                              "description": "Required, account number to search"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:07:44 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "270"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Usuario encontrado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"34567890123456789012\",\n        \"birth_date\": \"1989-01-17T00:00:00Z\",\n        \"document_number\": \"11423344\",\n        \"email\": \"mia.davis@example.com\",\n        \"first_name\": \"Mia\",\n        \"last_name\": \"Davis\",\n        \"phone_number\": \"+9876543210\"\n    }\n}"
+                    },
+                    {
+                      "name": "Account not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/account/:account_number",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "account",
+                            ":account_number"
+                          ],
+                          "variable": [
+                            {
+                              "key": "account_number",
+                              "value": "34567890123456789011",
+                              "description": "Required, account number to search"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:08:35 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "93"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Entidad no encontrada\",\n    \"errors\": [\n        {\n            \"error\": \"Entidad no encontrada\"\n        }\n    ],\n    \"data\": null\n}"
+                    },
+                    {
+                      "name": "Invalid account number",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/account/:account_number",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "account",
+                            ":account_number"
+                          ],
+                          "variable": [
+                            {
+                              "key": "account_number",
+                              "value": "23",
+                              "description": "Required, account number to search"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:08:48 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "161"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"El campo account_number no cumple la validación len 20\",\n    \"errors\": [\n        {\n            \"error\": \"El campo account_number no cumple la validación len 20\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Change password",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"password\": \"12345678\",\r\n    \"new_password\": \"12345678999\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/user/password",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "user",
+                        "password"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"password\": \"Abc123456789!\",\r\n    \"new_password\": \"12345678\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/password",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "password"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:10:53 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "73"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Contraseña actualizada con éxito\",\n    \"errors\": [],\n    \"data\": null\n}"
+                    },
+                    {
+                      "name": "Wrong password",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"password\": \"999999999\",\r\n    \"new_password\": \"12345678\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/password",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "password"
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:10:08 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "145"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Usuario no autorizado, credenciales incorrectas\",\n    \"errors\": [\n        {\n            \"error\": \"Usuario no autorizado, credenciales incorrectas\"\n        }\n    ],\n    \"data\": null\n}"
+                    },
+                    {
+                      "name": "Invalid password",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Accept-Language",
+                            "value": "es",
+                            "type": "text"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"new_password\": \"12345678\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/user/password",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "user",
+                            "password"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:10:23 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "155"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"El campo Password no cumple la validación required \",\n    \"errors\": [\n        {\n            \"error\": \"El campo Password no cumple la validación required \"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Movement",
+              "item": [
+                {
+                  "name": "Index",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/movement?page=1&page_size=20&multiplier=1",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "movement"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "Page number, 1 < page < 100"
+                        },
+                        {
+                          "key": "page_size",
+                          "value": "20",
+                          "description": "Page size, 1 < page_size < 100"
+                        },
+                        {
+                          "key": "multiplier",
+                          "value": "1",
+                          "description": "1 for credits or -1 for debits"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Sucessful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement?page=1&page_size=20",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "1",
+                              "description": "Page number, 1 < page < 100"
+                            },
+                            {
+                              "key": "page_size",
+                              "value": "20",
+                              "description": "Page size, 1 < page_size < 100"
+                            },
+                            {
+                              "key": "multiplier",
+                              "value": "1",
+                              "description": "1 for credits or -1 for debits",
+                              "disabled": true
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "51"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "1005"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 04:20:16 GMT"
+                        },
+                        {
+                          "key": "Transfer-Encoding",
+                          "value": "chunked"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": [\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 322062,\n            \"balance\": 159523841,\n            \"created_at\": \"2023-07-14T04:19:36.408843Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1005,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 700570,\n            \"balance\": 159845903,\n            \"created_at\": \"2023-07-14T04:19:36.408506Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1004,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 544470,\n            \"balance\": 159145333,\n            \"created_at\": \"2023-07-14T04:19:36.408166Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1003,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 816626,\n            \"balance\": 158600863,\n            \"created_at\": \"2023-07-14T04:19:36.407829Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1002,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 541218,\n            \"balance\": 159417489,\n            \"created_at\": \"2023-07-14T04:19:36.40748Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1001,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 656182,\n            \"balance\": 158876271,\n            \"created_at\": \"2023-07-14T04:19:36.407121Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1000,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 322642,\n            \"balance\": 158220089,\n            \"created_at\": \"2023-07-14T04:19:36.406783Z\",\n            \"description\": \"Bonus\",\n            \"id\": 999,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 754533,\n            \"balance\": 158542731,\n            \"created_at\": \"2023-07-14T04:19:36.406403Z\",\n            \"description\": \"Bonus\",\n            \"id\": 998,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 651011,\n            \"balance\": 157788198,\n            \"created_at\": \"2023-07-14T04:19:36.406067Z\",\n            \"description\": \"Bonus\",\n            \"id\": 997,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 276224,\n            \"balance\": 157137187,\n            \"created_at\": \"2023-07-14T04:19:36.405731Z\",\n            \"description\": \"Bonus\",\n            \"id\": 996,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 730213,\n            \"balance\": 157413411,\n            \"created_at\": \"2023-07-14T04:19:36.405396Z\",\n            \"description\": \"Bonus\",\n            \"id\": 995,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 488411,\n            \"balance\": 156683198,\n            \"created_at\": \"2023-07-14T04:19:36.405058Z\",\n            \"description\": \"Bonus\",\n            \"id\": 994,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 744444,\n            \"balance\": 156194787,\n            \"created_at\": \"2023-07-14T04:19:36.404716Z\",\n            \"description\": \"Bonus\",\n            \"id\": 993,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 383821,\n            \"balance\": 156939231,\n            \"created_at\": \"2023-07-14T04:19:36.404378Z\",\n            \"description\": \"Bonus\",\n            \"id\": 992,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 513237,\n            \"balance\": 156555410,\n            \"created_at\": \"2023-07-14T04:19:36.404034Z\",\n            \"description\": \"Bonus\",\n            \"id\": 991,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 495590,\n            \"balance\": 156042173,\n            \"created_at\": \"2023-07-14T04:19:36.403693Z\",\n            \"description\": \"Bonus\",\n            \"id\": 990,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 823842,\n            \"balance\": 156537763,\n            \"created_at\": \"2023-07-14T04:19:36.403355Z\",\n            \"description\": \"Bonus\",\n            \"id\": 989,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 392158,\n            \"balance\": 155713921,\n            \"created_at\": \"2023-07-14T04:19:36.403018Z\",\n            \"description\": \"Bonus\",\n            \"id\": 988,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 819764,\n            \"balance\": 155321763,\n            \"created_at\": \"2023-07-14T04:19:36.40268Z\",\n            \"description\": \"Bonus\",\n            \"id\": 987,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 620509,\n            \"balance\": 156141527,\n            \"created_at\": \"2023-07-14T04:19:36.402344Z\",\n            \"description\": \"Bonus\",\n            \"id\": 986,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        }\n    ]\n}"
+                    },
+                    {
+                      "name": "Only credits",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement?page=1&page_size=20&multiplier=1",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "1",
+                              "description": "Page number, 1 < page < 100"
+                            },
+                            {
+                              "key": "page_size",
+                              "value": "20",
+                              "description": "Page size, 1 < page_size < 100"
+                            },
+                            {
+                              "key": "multiplier",
+                              "value": "1",
+                              "description": "1 for credits or -1 for debits"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "34"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "670"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 04:21:23 GMT"
+                        },
+                        {
+                          "key": "Transfer-Encoding",
+                          "value": "chunked"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": [\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 700570,\n            \"balance\": 159845903,\n            \"created_at\": \"2023-07-14T04:19:36.408506Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1004,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 544470,\n            \"balance\": 159145333,\n            \"created_at\": \"2023-07-14T04:19:36.408166Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1003,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 541218,\n            \"balance\": 159417489,\n            \"created_at\": \"2023-07-14T04:19:36.40748Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1001,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 656182,\n            \"balance\": 158876271,\n            \"created_at\": \"2023-07-14T04:19:36.407121Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1000,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 754533,\n            \"balance\": 158542731,\n            \"created_at\": \"2023-07-14T04:19:36.406403Z\",\n            \"description\": \"Bonus\",\n            \"id\": 998,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 651011,\n            \"balance\": 157788198,\n            \"created_at\": \"2023-07-14T04:19:36.406067Z\",\n            \"description\": \"Bonus\",\n            \"id\": 997,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 730213,\n            \"balance\": 157413411,\n            \"created_at\": \"2023-07-14T04:19:36.405396Z\",\n            \"description\": \"Bonus\",\n            \"id\": 995,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 488411,\n            \"balance\": 156683198,\n            \"created_at\": \"2023-07-14T04:19:36.405058Z\",\n            \"description\": \"Bonus\",\n            \"id\": 994,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 383821,\n            \"balance\": 156939231,\n            \"created_at\": \"2023-07-14T04:19:36.404378Z\",\n            \"description\": \"Bonus\",\n            \"id\": 992,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 513237,\n            \"balance\": 156555410,\n            \"created_at\": \"2023-07-14T04:19:36.404034Z\",\n            \"description\": \"Bonus\",\n            \"id\": 991,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 823842,\n            \"balance\": 156537763,\n            \"created_at\": \"2023-07-14T04:19:36.403355Z\",\n            \"description\": \"Bonus\",\n            \"id\": 989,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 392158,\n            \"balance\": 155713921,\n            \"created_at\": \"2023-07-14T04:19:36.403018Z\",\n            \"description\": \"Bonus\",\n            \"id\": 988,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 620509,\n            \"balance\": 156141527,\n            \"created_at\": \"2023-07-14T04:19:36.402344Z\",\n            \"description\": \"Bonus\",\n            \"id\": 986,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 220641,\n            \"balance\": 155521018,\n            \"created_at\": \"2023-07-14T04:19:36.401992Z\",\n            \"description\": \"Bonus\",\n            \"id\": 985,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 621481,\n            \"balance\": 155653071,\n            \"created_at\": \"2023-07-14T04:19:36.401314Z\",\n            \"description\": \"Bonus\",\n            \"id\": 983,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 528076,\n            \"balance\": 155031590,\n            \"created_at\": \"2023-07-14T04:19:36.400952Z\",\n            \"description\": \"Bonus\",\n            \"id\": 982,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 179871,\n            \"balance\": 154884529,\n            \"created_at\": \"2023-07-14T04:19:36.400206Z\",\n            \"description\": \"Bonus\",\n            \"id\": 980,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 330816,\n            \"balance\": 154704658,\n            \"created_at\": \"2023-07-14T04:19:36.399867Z\",\n            \"description\": \"Bonus\",\n            \"id\": 979,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 882348,\n            \"balance\": 154757067,\n            \"created_at\": \"2023-07-14T04:19:36.399152Z\",\n            \"description\": \"Bonus\",\n            \"id\": 977,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 340593,\n            \"balance\": 153874719,\n            \"created_at\": \"2023-07-14T04:19:36.398744Z\",\n            \"description\": \"Bonus\",\n            \"id\": 976,\n            \"multiplier\": 1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        }\n    ]\n}"
+                    },
+                    {
+                      "name": "Only debits",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement?page=1&page_size=20&multiplier=-1",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "1",
+                              "description": "Page number, 1 < page < 100"
+                            },
+                            {
+                              "key": "page_size",
+                              "value": "20",
+                              "description": "Page size, 1 < page_size < 100"
+                            },
+                            {
+                              "key": "multiplier",
+                              "value": "-1",
+                              "description": "1 for credits or -1 for debits"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "17"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "335"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 04:21:54 GMT"
+                        },
+                        {
+                          "key": "Transfer-Encoding",
+                          "value": "chunked"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": [\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 322062,\n            \"balance\": 159523841,\n            \"created_at\": \"2023-07-14T04:19:36.408843Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1005,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 816626,\n            \"balance\": 158600863,\n            \"created_at\": \"2023-07-14T04:19:36.407829Z\",\n            \"description\": \"Bonus\",\n            \"id\": 1002,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 322642,\n            \"balance\": 158220089,\n            \"created_at\": \"2023-07-14T04:19:36.406783Z\",\n            \"description\": \"Bonus\",\n            \"id\": 999,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 276224,\n            \"balance\": 157137187,\n            \"created_at\": \"2023-07-14T04:19:36.405731Z\",\n            \"description\": \"Bonus\",\n            \"id\": 996,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 744444,\n            \"balance\": 156194787,\n            \"created_at\": \"2023-07-14T04:19:36.404716Z\",\n            \"description\": \"Bonus\",\n            \"id\": 993,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 495590,\n            \"balance\": 156042173,\n            \"created_at\": \"2023-07-14T04:19:36.403693Z\",\n            \"description\": \"Bonus\",\n            \"id\": 990,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 819764,\n            \"balance\": 155321763,\n            \"created_at\": \"2023-07-14T04:19:36.40268Z\",\n            \"description\": \"Bonus\",\n            \"id\": 987,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 352694,\n            \"balance\": 155300377,\n            \"created_at\": \"2023-07-14T04:19:36.401653Z\",\n            \"description\": \"Bonus\",\n            \"id\": 984,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 381015,\n            \"balance\": 154503514,\n            \"created_at\": \"2023-07-14T04:19:36.40057Z\",\n            \"description\": \"Bonus\",\n            \"id\": 981,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 383225,\n            \"balance\": 154373842,\n            \"created_at\": \"2023-07-14T04:19:36.399521Z\",\n            \"description\": \"Bonus\",\n            \"id\": 978,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 171685,\n            \"balance\": 153534126,\n            \"created_at\": \"2023-07-14T04:19:36.39838Z\",\n            \"description\": \"Bonus\",\n            \"id\": 975,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 293882,\n            \"balance\": 151938088,\n            \"created_at\": \"2023-07-14T04:19:36.397265Z\",\n            \"description\": \"Bonus\",\n            \"id\": 972,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 402231,\n            \"balance\": 152037770,\n            \"created_at\": \"2023-07-14T04:19:36.396166Z\",\n            \"description\": \"Bonus\",\n            \"id\": 969,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 264917,\n            \"balance\": 151834477,\n            \"created_at\": \"2023-07-14T04:19:36.394983Z\",\n            \"description\": \"Bonus\",\n            \"id\": 966,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 711578,\n            \"balance\": 151680507,\n            \"created_at\": \"2023-07-14T04:19:36.393988Z\",\n            \"description\": \"Bonus\",\n            \"id\": 963,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 782799,\n            \"balance\": 151735377,\n            \"created_at\": \"2023-07-14T04:19:36.392994Z\",\n            \"description\": \"Bonus\",\n            \"id\": 960,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 488097,\n            \"balance\": 151530058,\n            \"created_at\": \"2023-07-14T04:19:36.391986Z\",\n            \"description\": \"Bonus\",\n            \"id\": 957,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 324491,\n            \"balance\": 150771964,\n            \"created_at\": \"2023-07-14T04:19:36.390995Z\",\n            \"description\": \"Bonus\",\n            \"id\": 954,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 715354,\n            \"balance\": 150499732,\n            \"created_at\": \"2023-07-14T04:19:36.389946Z\",\n            \"description\": \"Bonus\",\n            \"id\": 951,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        },\n        {\n            \"account_number\": \"54321098765432109876\",\n            \"amount\": 401848,\n            \"balance\": 150147936,\n            \"created_at\": \"2023-07-14T04:19:36.388756Z\",\n            \"description\": \"Bonus\",\n            \"id\": 948,\n            \"multiplier\": -1,\n            \"updated_at\": \"2023-07-14T04:19:36.131284Z\"\n        }\n    ]\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Get One",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/movement/:id",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "movement",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "1000",
+                          "description": "Movement ID, required"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Sucessful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "1005",
+                              "description": "Movement ID"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "51"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "1005"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 04:20:16 GMT"
+                        },
+                        {
+                          "key": "Transfer-Encoding",
+                          "value": "chunked"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"54321098765432109876\",\n        \"amount\": 322062,\n        \"balance\": 159523841,\n        \"created_at\": \"2023-07-14T04:19:36.408843Z\",\n        \"description\": \"Bonus\",\n        \"id\": 1005,\n        \"multiplier\": -1,\n        \"updated_at\": \"2023-07-14T04:19:36.131284Z\",\n        \"thirdparty\": {\n            \"account_number\": \"54321098765432109876\",\n            \"document_number\": \"11423344\",\n            \"first_name\": \"Mia\",\n            \"last_name\": \"Davis\"\n        }\n    }\n}"
+                    },
+                    {
+                      "name": "Movement not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "1000",
+                              "description": "Movement ID"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "17"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "335"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 04:21:54 GMT"
+                        },
+                        {
+                          "key": "Transfer-Encoding",
+                          "value": "chunked"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Entidad no encontrada\",\n    \"errors\": [\n        {\n            \"error\": \"Entidad no encontrada\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Create transfer",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"amount\": 250,\r\n    \"account_number\": \"54321098765432109876\",\r\n    \"description\": \"testing\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/movement",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "movement"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"amount\": 250,\r\n    \"account_number\": \"54321098765432109876\",\r\n    \"description\": \"testing\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:11:55 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "273"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Transferencia realizada con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"54321098765432109876\",\n        \"amount\": 250,\n        \"balance\": 0,\n        \"created_at\": \"2023-07-14T01:11:55.2991254Z\",\n        \"description\": \"testing\",\n        \"id\": 1027,\n        \"multiplier\": -1,\n        \"updated_at\": \"2023-07-14T01:11:55.2991254Z\"\n    }\n}"
+                    },
+                    {
+                      "name": "No enough balance",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"amount\": 5000,\r\n    \"account_number\": \"54321098765432109876\",\r\n    \"description\": \"testing\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:12:26 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "129"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Saldo insuficiente para la transacción\",\n    \"errors\": [\n        {\n            \"error\": \"Saldo insuficiente para la transacción\"\n        }\n    ],\n    \"data\": null\n}"
+                    },
+                    {
+                      "name": "Negative amount",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"account_number\": \"01689296550771014900\",\r\n    \"description\": \"testing\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/movement",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "movement"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:14:02 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "141"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"El campo Amount no cumple la validación gt 0\",\n    \"errors\": [\n        {\n            \"error\": \"El campo Amount no cumple la validación gt 0\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Contact",
+              "item": [
+                {
+                  "name": "Create",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"alias\": \"prueba\",\r\n    \"account_number\": \"34567890123456789012\",\r\n    \"description\": \"probando\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/contact",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "contact"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Sucessful response",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"alias\": \"Chela\",\r\n    \"account_number\": \"34567890123456789012\",\r\n    \"description\": \"Cafetin decanato\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:15:26 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "248"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Contacto registrado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"34567890123456789012\",\n        \"alias\": \"Chela\",\n        \"created_at\": \"2023-07-14T01:15:26.007502Z\",\n        \"description\": \"Cafetin decanato\",\n        \"id\": 1,\n        \"updated_at\": \"2023-07-14T01:15:26.007502Z\"\n    }\n}"
+                    },
+                    {
+                      "name": "Duplicated contact",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"alias\": \"Fotocopias\",\r\n    \"account_number\": \"34567890123456789012\",\r\n    \"description\": \"Reproduccion\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:15:58 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "119"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Ya tienes agregado a este contacto\",\n    \"errors\": [\n        {\n            \"error\": \"Ya tienes agregado a este contacto\"\n        }\n    ],\n    \"data\": null\n}"
+                    },
+                    {
+                      "name": "Alias in use",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"alias\": \"Chela\",\r\n    \"account_number\": \"09876098765432109876\",\r\n    \"description\": \"Reproduccion\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:26:59 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "137"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Ya estás usando ese alias en otro contacto\",\n    \"errors\": [\n        {\n            \"error\": \"Ya estás usando ese alias en otro contacto\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"alias\": \"Empanadas\",\r\n    \"description\": \"Cafetin del decanato\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/contact/:id",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "contact",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "1",
+                          "description": "Contact ID to update, required"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"alias\": \"Empanadas\",\r\n    \"description\": \"Cafetin del decanato\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "1",
+                              "description": "Contact ID to update, required"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:36:10 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "258"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Contacto actualizado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"34567890123456789012\",\n        \"alias\": \"Empanadas\",\n        \"created_at\": \"2023-07-14T01:15:26.007502Z\",\n        \"description\": \"Cafetin del decanato\",\n        \"id\": 1,\n        \"updated_at\": \"2023-07-14T01:36:10.9145992Z\"\n    }\n}"
+                    },
+                    {
+                      "name": "Alias in use",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"alias\": \"Carlos pana\",\r\n    \"description\": \"Cafetin del decanato\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "1",
+                              "description": "Contact ID to update, required"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:36:44 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "137"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Ya estás usando ese alias en otro contacto\",\n    \"errors\": [\n        {\n            \"error\": \"Ya estás usando ese alias en otro contacto\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/contact/:id",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "contact",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2",
+                          "description": "Contact ID to delete, required"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Sucessful response",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "1",
+                              "description": "Contact ID to delete, required"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:37:23 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "255"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Contacto eliminado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"34567890123456789012\",\n        \"alias\": \"Empanadas\",\n        \"created_at\": \"2023-07-14T01:15:26.007502Z\",\n        \"description\": \"Cafetin del decanato\",\n        \"id\": 1,\n        \"updated_at\": \"2023-07-14T01:36:10.914599Z\"\n    }\n}"
+                    },
+                    {
+                      "name": "Contact not found or deleted",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "1",
+                              "description": "Contact ID to delete, required"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:37:34 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "93"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Entidad no encontrada\",\n    \"errors\": [\n        {\n            \"error\": \"Entidad no encontrada\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Get one",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/contact/:id",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "contact",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3",
+                          "description": "Contact ID to search, required"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2",
+                              "description": "Contact ID to search, required"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:35:04 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "487"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Contacto encontrado con éxito\",\n    \"errors\": [],\n    \"data\": {\n        \"account_number\": \"90123456789012345678\",\n        \"alias\": \"Carlos pana\",\n        \"created_at\": \"2023-07-14T01:33:24.657772Z\",\n        \"description\": \"El pana de informática\",\n        \"id\": 2,\n        \"updated_at\": \"2023-07-14T01:33:24.657772Z\",\n        \"user\": {\n            \"account_number\": \"90123456789012345678\",\n            \"birth_date\": \"1993-04-22T00:00:00Z\",\n            \"document_number\": \"54621678\",\n            \"email\": \"alexander.brown@example.com\",\n            \"first_name\": \"Alexander\",\n            \"last_name\": \"Brown\",\n            \"phone_number\": \"+1234567890\"\n        }\n    }\n}"
+                    },
+                    {
+                      "name": "Contact not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact/:id",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "6",
+                              "description": "Contact ID to search, required"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:35:22 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "93"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Entidad no encontrada\",\n    \"errors\": [\n        {\n            \"error\": \"Entidad no encontrada\"\n        }\n    ],\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Get list",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/contact?page=1&page_size=20",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "contact"
+                      ],
+                      "query": [
+                        {
+                          "key": "alias",
+                          "value": "chela",
+                          "description": "Optional, part of the alias to search",
+                          "disabled": true
+                        },
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "Page number, 1 < page < 100"
+                        },
+                        {
+                          "key": "page_size",
+                          "value": "20",
+                          "description": "Page size, 1 < page_size < 100"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Without alias filter",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact?alias=",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact"
+                          ],
+                          "query": [
+                            {
+                              "key": "alias",
+                              "value": "",
+                              "description": "Optional, part of the alias to search"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "2"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:33:54 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "424"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": [\n        {\n            \"account_number\": \"90123456789012345678\",\n            \"alias\": \"Carlos pana\",\n            \"created_at\": \"2023-07-14T01:33:24.657772Z\",\n            \"description\": \"El pana de informática\",\n            \"id\": 2,\n            \"updated_at\": \"2023-07-14T01:33:24.657772Z\"\n        },\n        {\n            \"account_number\": \"34567890123456789012\",\n            \"alias\": \"Chela\",\n            \"created_at\": \"2023-07-14T01:15:26.007502Z\",\n            \"description\": \"Cafetin decanato\",\n            \"id\": 1,\n            \"updated_at\": \"2023-07-14T01:15:26.007502Z\"\n        }\n    ]\n}"
+                    },
+                    {
+                      "name": "With alias filter",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact?alias=ch",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact"
+                          ],
+                          "query": [
+                            {
+                              "key": "alias",
+                              "value": "ch",
+                              "description": "Optional, part of the alias to search"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "1"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:34:17 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "227"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": [\n        {\n            \"account_number\": \"34567890123456789012\",\n            \"alias\": \"Chela\",\n            \"created_at\": \"2023-07-14T01:15:26.007502Z\",\n            \"description\": \"Cafetin decanato\",\n            \"id\": 1,\n            \"updated_at\": \"2023-07-14T01:15:26.007502Z\"\n        }\n    ]\n}"
+                    },
+                    {
+                      "name": "Empty list",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{API_URL}}/v1/client/contact?alias=pablo",
+                          "host": [
+                            "{{API_URL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "client",
+                            "contact"
+                          ],
+                          "query": [
+                            {
+                              "key": "alias",
+                              "value": "pablo",
+                              "description": "Optional, part of the alias to search"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-Pagination-Current-Page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Count",
+                          "value": "0"
+                        },
+                        {
+                          "key": "X-Pagination-Page-Size",
+                          "value": "20"
+                        },
+                        {
+                          "key": "X-Pagination-Total-Count",
+                          "value": "0"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Fri, 14 Jul 2023 01:34:36 GMT"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "44"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"message\": \"Success\",\n    \"errors\": [],\n    \"data\": []\n}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_URL",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
