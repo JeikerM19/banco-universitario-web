@@ -1,0 +1,234 @@
+{
+  "info": {
+    "_postman_id": "9ec9cae0-3d5b-4354-8f4d-abde811a52a6",
+    "name": "Bank-service without JWT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56746491",
+    "_collection_link": "https://go.postman.co/collection/9037279-9ec9cae0-3d5b-4354-8f4d-abde811a52a6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Client",
+      "item": [
+        {
+          "name": "Public endpoints",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"first_name\": \"Jorge\",\r\n    \"last_name\": \"Chiquin\",\r\n    \"document_number\": \"26141319\",\r\n    \"birth_date\": \"2020-05-18T14:40:04.341364Z\",\r\n    \"phone_number\": \"+584245186631\",\r\n    \"email\": \"jorgechiquinv@gsmail.com\",\r\n    \"password\": \"Abc123456789!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{API_URL}}/v1/public/client/user/register",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "public",
+                    "client",
+                    "user",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "es",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"elon@gmail.com\",\r\n    \"password\": \"12345678\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{API_URL}}/v1/public/client/user/login",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "public",
+                    "client",
+                    "user",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Private endpoints",
+          "item": [
+            {
+              "name": "User",
+              "item": [
+                {
+                  "name": "Who am I",
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept-Language",
+                        "value": "es",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/user/whoami/:userID",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "user",
+                        "whoami",
+                        ":userID"
+                      ],
+                      "variable": [
+                        {
+                          "key": "userID",
+                          "value": "100"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Movement",
+              "item": [
+                {
+                  "name": "Index",
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{API_URL}}/v1/client/movement/:userID",
+                      "host": [
+                        "{{API_URL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "client",
+                        "movement",
+                        ":userID"
+                      ],
+                      "variable": [
+                        {
+                          "key": "userID",
+                          "value": "100"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "auth": {
+            "type": "noauth"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ping",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{API_URL}}/ping",
+          "host": [
+            "{{API_URL}}"
+          ],
+          "path": [
+            "ping"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_URL",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
