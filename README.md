@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:054447,50:085F63,100:49BEB7&height=210&section=header&text=Banco%20Universitario&fontSize=54&fontColor=ffffff&fontAlignY=38&desc=Portal%20Institucional%20Responsive%20%26%20Banca%20en%20L%C3%ADnea&descAlignY=60&descColor=e6f7f6&animation=fadeIn" width="100%"/>
+<img src="./docs/design/banner-header.svg" alt="Banco Universitario — Portal Institucional Responsive y Banca en Línea" width="100%"/>
 
 <br/>
 
@@ -283,7 +283,7 @@ Proyecto académico desarrollado para la asignatura **Laboratorio II (7832)** de
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:054447,50:085F63,100:49BEB7&height=110&section=footer&animation=fadeIn" width="100%"/>
+<img src="./docs/design/banner-footer.svg" alt="Banco Universitario" width="100%"/>
 
 **Banco Universitario — Plataforma Web** • Laboratorio II — UCLA
 
