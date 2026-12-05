@@ -113,6 +113,15 @@ tipo(BU-XX o módulo): descripción clara en minúsculas
 - **Reglas y Skills compartidas en Git:** el archivo `AGENTS.md`, la carpeta `.agents/skills/` y `skills-lock.json` forman parte del repositorio para que todo el equipo trabaje con las mismas reglas y habilidades independientemente de su IDE o agente. Lo único que **nunca** se sube a Git son archivos `.env`, contraseñas, tokens o claves de API.
 - **Flujo recomendado con Agente:** usar **Plan Mode** (entrevista inversa si hay dudas) antes de escribir código, consultar **Figma MCP** (solo lectura) para fidelidad visual y **Context7 MCP** para documentación actualizada de React 19 / Vite 6 / Tailwind v4.
 
+#### MCPs del Proyecto (Configuración recomendada del equipo)
+
+| MCP Server | Estado en el proyecto | Para qué se usa |
+| :--- | :--- | :--- |
+| **Context7 MCP** (`context7.com`) | **Obligatorio** | Documentación oficial al día de React 19, Vite 6, Tailwind CSS v4 y React Router v7 (evita código obsoleto). |
+| **Figma MCP** | **Obligatorio (tickets visuales)** | Leer medidas, tokens, textos y jerarquía exacta del prototipo (`fileKey: WyiAKBJf4UGLhLU2lV3iOh`, modo solo lectura). |
+| **Postman MCP** | Opcional *(cubierto por JSON)* | En Sprint 2 el sitio institucional es estático (`RNF-06`); para la API en sprints futuros ya están las colecciones exportadas en `docs/api/`. |
+| **GitHub MCP** | Opcional | Consultar issues o Pull Requests desde el agente; el flujo diario de commits/push se hace por CLI con `git`. |
+
 ---
 
 ## 5. Protocolo Operativo Jira ↔ GitHub (QA Flow y Traspaso de Asignación)
