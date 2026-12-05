@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="100%" height="210" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#054447"/>
+      <stop offset="50%" stop-color="#085F63"/>
+      <stop offset="100%" stop-color="#49BEB7"/>
+    </linearGradient>
+  </defs>
+  <path d="M0,0 L1200,0 L1200,155 Q900,215 600,165 T0,175 Z" fill="url(#bg)"/>
+  <text x="600" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="0.5">
+    Banco Universitario
+  </text>
+  <text x="600" y="130" text-anchor="middle" fill="#E6F7F6" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
+    Portal Institucional Responsive &amp; Banca en Línea
+  </text>
+</svg>
