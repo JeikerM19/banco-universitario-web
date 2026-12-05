@@ -13,7 +13,7 @@
 
 ## Agent Workflow, Skills & MCPs
 - **Plan First (Reverse Interview):** Use Plan Mode before coding. Ask clarifying questions when requirements or UI details are ambiguous before writing code. Start a fresh chat or `/compact` when switching features.
-- **Commit-by-Commit Execution:** Never run `git commit` or `git push` automatically. First propose a numbered plan of small atomic commits (`40–100` lines each, `type(BU-XX): lowercase description`), implement **one commit at a time**, pause for user testing, and provide the exact `git add` / `git commit` commands.
+- **Commit-by-Commit Execution:** Never run `git commit` or `git push` automatically. First propose a numbered plan of small atomic commits (`40–100` lines each, `tipo(BU-XX): descripción en español en minúsculas` per `docs/CONTRIBUTING.md`), implement **one commit at a time**, pause for user testing, and provide the exact `git add` / `git commit` commands.
 - **Figma MCP (Read-Only):** Before writing any UI code (`BU-30`, `BU-37`–`BU-42`), inspect the ticket's `nodeId` in Figma (`fileKey: WyiAKBJf4UGLhLU2lV3iOh`, `pageId: 72:2`). Never modify Figma nodes.
 - **Context7 MCP:** Use Context7 when verifying up-to-date React 19, Vite 6, Tailwind v4, or React Router v7 APIs.
 - **On-Demand Skills:** Load `.agents/skills/bu-ticket-workflow/SKILL.md` for Jira ticket execution/PRs and `.agents/skills/bu-ui-brandboard/SKILL.md` for BrandBoard/UI rules.

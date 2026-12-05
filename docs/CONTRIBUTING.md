@@ -107,6 +107,12 @@ tipo(BU-XX o módulo): descripción clara en minúsculas
 - **Requisito crítico de correo en Git:** verifica con `git config user.email` que tu correo local coincida con el correo de tu cuenta de GitHub, para que tus commits aparezcan reflejados con tu usuario en la gráfica de colaboradores.
 - **Uso de Merge Commit en PRs:** al fusionar en GitHub se utiliza **Create a merge commit** (nunca *Squash and merge*), de modo que se conserven íntegros todos los commits individuales de cada integrante en `develop` y `main`.
 
+### 4.3 Convención de Idioma y Estándar de Coding Agents
+
+- **Código en inglés, UI y commits en español:** todos los identificadores del código (nombres de archivos, componentes, funciones, variables, props y tokens CSS) deben escribirse en **inglés**. Los textos visibles de la interfaz, comentarios del código, mensajes de commit (`tipo(BU-XX): descripción en minúsculas`) y Pull Requests van en **español**.
+- **Reglas y Skills compartidas en Git:** el archivo `AGENTS.md`, la carpeta `.agents/skills/` y `skills-lock.json` forman parte del repositorio para que todo el equipo trabaje con las mismas reglas y habilidades independientemente de su IDE o agente. Lo único que **nunca** se sube a Git son archivos `.env`, contraseñas, tokens o claves de API.
+- **Flujo recomendado con Agente:** usar **Plan Mode** (entrevista inversa si hay dudas) antes de escribir código, consultar **Figma MCP** (solo lectura) para fidelidad visual y **Context7 MCP** para documentación actualizada de React 19 / Vite 6 / Tailwind v4.
+
 ---
 
 ## 5. Protocolo Operativo Jira ↔ GitHub (QA Flow y Traspaso de Asignación)
