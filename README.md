@@ -240,6 +240,10 @@ git checkout -b feature/BU-40-vista-servicios
 
 ```text
 banco-universitario-web/
+├── .agents/
+│   └── skills/                                   # Skills públicas del stack (autoskills) y flujo BU
+├── AGENTS.md                                     # Reglas del proyecto para Coding Agents
+├── skills-lock.json                              # Registro de versiones de las skills instaladas
 ├── docs/                                         # Documentación técnica, diseño y API
 │   ├── api/                                      # 3 colecciones oficiales de Postman
 │   ├── design/
