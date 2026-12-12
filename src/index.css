@@ -1,3 +1,37 @@
 @import "tailwindcss";
 
-/* Los tokens @theme del BrandBoard se configurarán en BU-30 */
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-700-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Montserrat Alternates", ui-sans-serif, system-ui, sans-serif;
+}
