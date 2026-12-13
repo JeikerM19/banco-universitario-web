@@ -193,24 +193,33 @@ npm run dev
 
 ## 🐳 Ejecución con Docker
 
-El proyecto incluye contenerización lista para levantar el portal con un solo comando:
+El proyecto incluye contenerización multi-stage (`Node 22 + Nginx`) lista para levantar el portal con un solo comando, sin necesidad de instalar Node.js localmente:
+
+| Modo | Comando | URL Local | Uso recomendado |
+| :--- | :--- | :--- | :--- |
+| **Producción** *(por defecto)* | `docker compose up --build` | `http://localhost:5173` | Revisión del build final con Nginx (SPA) |
+| **Desarrollo** *(perfil `dev`)* | `docker compose --profile dev up --build` | `http://localhost:5174` | Programar con Vite HMR usando Node dentro del contenedor |
+
+> 💡 **Arranque rápido sin internet:** una vez construida la imagen la primera vez, puedes volver a iniciar el contenedor sin conexión y sin reconstruir usando `docker compose start` (o `docker compose up -d`).
 
 ```bash
-# Construir imagen y levantar contenedor
-docker compose up --build
-
-# Ejecutar en segundo plano (detached)
+# Producción en segundo plano (Nginx en http://localhost:5173)
 docker compose up --build -d
+
+# Modo desarrollo con HMR en segundo plano (Vite en http://localhost:5174)
+docker compose --profile dev up --build -d
 ```
 
 <details>
 <summary>💡 <strong>Comandos útiles de Docker</strong> (clic para expandir)</summary>
 
 ```bash
-docker compose ps              # Verificar estado del contenedor
-docker compose logs -f         # Ver logs en tiempo real
-docker compose stop            # Detener contenedor
-docker compose down            # Detener y eliminar contenedor
+docker compose ps                     # Verificar estado y puertos de los contenedores
+docker compose logs -f                # Ver logs en tiempo real
+docker compose start                  # Iniciar contenedores ya creados (sin internet)
+docker compose stop                   # Detener contenedores sin borrarlos
+docker compose down                   # Detener y eliminar contenedores de producción
+docker compose --profile dev down     # Detener y eliminar también el contenedor dev
 ```
 
 </details>
@@ -270,8 +279,10 @@ banco-universitario-web/
 │       ├── About/                                # Vista Nosotros (/nosotros)
 │       ├── Contact/                              # Vista Contacto (/contacto) + formulario
 │       └── Placeholder/                          # ComingSoonPage.jsx (/login, /registro, etc.)
-├── Dockerfile                                    # Imagen Docker del frontend
-├── docker-compose.yml                            # Orquestación del contenedor
+├── .dockerignore                                 # Exclusiones del contexto de build Docker
+├── Dockerfile                                    # Imagen Docker multi-stage (dev y prod)
+├── docker-compose.yml                            # Orquestación de perfiles prod y dev
+├── nginx.conf                                    # Configuración Nginx con fallback SPA
 ├── vite.config.js                                # Configuración de Vite + Tailwind v4
 ├── package.json
 └── README.md
