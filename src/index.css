@@ -1,3 +1,77 @@
 @import "tailwindcss";
 
-/* Los tokens @theme del BrandBoard se configurarán en BU-30 */
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-alternates-latin-700-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Montserrat Alternates", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme static {
+  /* Marca */
+  --color-brand-primary: #085F63;
+  --color-brand-primary-hover: #054447;
+  --color-brand-secondary: #49BEB7;
+  --color-brand-background: #FFFFFF;
+
+  /* Superficies y bordes */
+  --color-surface-soft: #F4FBFB;
+  --color-surface-mint: #E0F2F1;
+  --color-border-light: #B2DFDB;
+
+  /* Texto */
+  --color-text-primary: #13383A;
+  --color-text-secondary: #64748B;
+  --color-text-neutral: #1E293B;
+  --color-text-on-brand-soft: #ADD6D4;
+
+  /* Radios del BrandBoard */
+  --radius-brand-8: 8px;
+  --radius-brand-12: 12px;
+  --radius-brand-16: 16px;
+  --radius-brand-20: 20px;
+  --radius-brand-24: 24px;
+  --radius-brand-pill: 999px;
+
+  /* Los sufijos indican píxeles en Figma y conservan la escala nativa de Tailwind. */
+  --spacing-brand-4: 0.25rem;
+  --spacing-brand-8: 0.5rem;
+  --spacing-brand-12: 0.75rem;
+  --spacing-brand-16: 1rem;
+  --spacing-brand-20: 1.25rem;
+  --spacing-brand-24: 1.5rem;
+  --spacing-brand-28: 1.75rem;
+  --spacing-brand-40: 2.5rem;
+  --spacing-brand-48: 3rem;
+  --spacing-brand-64: 4rem;
+  --spacing-brand-120: 7.5rem;
+}
