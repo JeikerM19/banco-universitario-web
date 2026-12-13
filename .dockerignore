@@ -1,0 +1,23 @@
+# Dependencias y build local
+node_modules
+dist
+
+# Control de versiones y configuración del editor/agentes
+.git
+.gitignore
+.vscode
+.idea
+.agents
+
+# Variables de entorno y logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Documentación y archivos de sistema
+docs
+README.md
+AGENTS.md
+.DS_Store
+Thumbs.db
