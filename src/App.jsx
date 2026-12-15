@@ -3,6 +3,7 @@ import MainLayout from './components/layout/MainLayout'
 import AboutPage from './pages/About/AboutPage'
 import ContactPage from './pages/Contact/ContactPage'
 import HomePage from './pages/Home/HomePage'
+import ComingSoonPage from './pages/Placeholder/ComingSoonPage'
 import ServicesPage from './pages/Services/ServicesPage'
 
 export default function App() {
@@ -15,6 +16,9 @@ export default function App() {
           <Route path="nosotros" element={<AboutPage />} />
           <Route path="contacto" element={<ContactPage />} />
         </Route>
+        <Route path="/login" element={<ComingSoonPage />} />
+        <Route path="/registro" element={<ComingSoonPage />} />
+        <Route path="/recuperar-contrasena" element={<ComingSoonPage />} />
       </Routes>
     </BrowserRouter>
   )
