@@ -4,6 +4,7 @@ import AboutPage from './pages/About/AboutPage'
 import ContactPage from './pages/Contact/ContactPage'
 import HomePage from './pages/Home/HomePage'
 import ComingSoonPage from './pages/Placeholder/ComingSoonPage'
+import NotFoundPage from './pages/Placeholder/NotFoundPage'
 import ServicesPage from './pages/Services/ServicesPage'
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/login" element={<ComingSoonPage />} />
         <Route path="/registro" element={<ComingSoonPage />} />
         <Route path="/recuperar-contrasena" element={<ComingSoonPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )
