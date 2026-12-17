@@ -1,17 +1,49 @@
-import { BANK_INFO } from './data/institutionalData'
+import { useLayoutEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import MainLayout from './components/layout/MainLayout'
+import AboutPage from './pages/About/AboutPage'
+import ContactPage from './pages/Contact/ContactPage'
+import HomePage from './pages/Home/HomePage'
+import ComingSoonPage from './pages/Placeholder/ComingSoonPage'
+import NotFoundPage from './pages/Placeholder/NotFoundPage'
+import ServicesPage from './pages/Services/ServicesPage'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  // Evita que el navegador restaure la posición anterior al recorrer el historial.
+  useLayoutEffect(() => {
+    const previousMode = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+
+    return () => {
+      window.history.scrollRestoration = previousMode
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
+}
 
 export default function App() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFA] px-6 text-center text-[#0F292A]">
-      <span className="mb-3 rounded-full bg-[#E6F7F6] px-4 py-1 text-xs font-semibold tracking-wider text-[#085F63] uppercase">
-        {BANK_INFO.name} · Base Frontend Lista
-      </span>
-      <h1 className="max-w-xl text-3xl font-bold text-[#085F63] sm:text-4xl">
-        {BANK_INFO.tagline}
-      </h1>
-      <p className="mt-4 max-w-lg text-sm text-slate-600 sm:text-base">
-        {BANK_INFO.mission}
-      </p>
-    </main>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="servicios" element={<ServicesPage />} />
+          <Route path="nosotros" element={<AboutPage />} />
+          <Route path="contacto" element={<ContactPage />} />
+        </Route>
+        <Route path="/login" element={<ComingSoonPage />} />
+        <Route path="/registro" element={<ComingSoonPage />} />
+        <Route path="/recuperar-contrasena" element={<ComingSoonPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
