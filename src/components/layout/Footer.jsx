@@ -104,9 +104,7 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm leading-5 font-semibold text-white">
-                Síguenos
-              </h3>
+              <h3 className="text-sm leading-5 font-semibold text-white">Síguenos</h3>
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {CONTACT_INFO.socials.map((social) => (
                   <li key={social.name}>
@@ -126,6 +124,13 @@ export default function Footer() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Barra legal inferior */}
+        <div className="mt-10 border-t border-white/20 pt-6">
+          <p className="text-xs leading-4 text-text-on-brand-soft">
+            {BANK_INFO.legal.copyright}
+          </p>
         </div>
       </div>
     </footer>
