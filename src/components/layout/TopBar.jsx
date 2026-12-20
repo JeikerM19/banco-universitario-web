@@ -6,7 +6,7 @@ export default function TopBar() {
 
   return (
     <div className="hidden bg-brand-primary text-white/90 lg:block">
-      <div className="mx-auto flex min-h-10 max-w-[1240px] items-center justify-between gap-6 px-5 py-2 text-xs leading-4">
+      <div className="mx-auto flex min-h-10 max-w-7xl items-center justify-between gap-6 px-5 py-2 text-xs leading-4 md:px-8 lg:px-12">
         <p className="flex min-w-0 items-center gap-2">
           <MapPin size={14} className="shrink-0" aria-hidden="true" />
           <span className="truncate">{CONTACT_INFO.address}</span>
