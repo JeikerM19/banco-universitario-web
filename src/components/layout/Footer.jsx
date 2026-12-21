@@ -1,11 +1,10 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import {
   BANKING_LINKS,
   BANK_INFO,
-  CONTACT_INFO,
   NAV_LINKS,
 } from '../../data/institutionalData'
+import FooterContactColumn from './FooterContactColumn'
 
 const ONLINE_BANKING_ITEMS = [
   { label: 'Iniciar sesión', to: BANKING_LINKS.login },
@@ -13,8 +12,8 @@ const ONLINE_BANKING_ITEMS = [
   { label: 'Recuperar contraseña', to: BANKING_LINKS.forgotPassword },
 ]
 
-const linkClassName =
-  'inline-flex min-h-[28px] items-center rounded-brand-8 text-sm leading-5 text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+const FOOTER_LINK_CLASS =
+  'inline-flex min-h-11 items-center rounded-brand-8 text-sm leading-5 text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:min-h-7'
 
 /**
  * Pie de página institucional responsive del Banco Universitario.
@@ -47,14 +46,17 @@ export default function Footer() {
           </div>
 
           {/* Columna 2: Navegación */}
-          <nav aria-label="Navegación del pie de página" className="flex flex-col gap-3">
+          <nav
+            aria-label="Navegación del pie de página"
+            className="flex flex-col gap-3"
+          >
             <h2 className="text-sm leading-5 font-semibold text-white">
               Navegación
             </h2>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className={linkClassName}>
+                  <Link to={item.to} className={FOOTER_LINK_CLASS}>
                     {item.label}
                   </Link>
                 </li>
@@ -63,67 +65,23 @@ export default function Footer() {
           </nav>
 
           {/* Columna 3: Banca en línea */}
-          <div className="flex flex-col gap-3">
+          <nav aria-label="Banca en línea" className="flex flex-col gap-3">
             <h2 className="text-sm leading-5 font-semibold text-white">
               Banca en línea
             </h2>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1">
               {ONLINE_BANKING_ITEMS.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className={linkClassName}>
+                  <Link to={item.to} className={FOOTER_LINK_CLASS}>
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li className="pt-1 text-sm leading-5 text-text-on-brand-soft">
-                Términos de servicio
-              </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Columna 4: Contacto y Síguenos */}
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-3">
-              <h2 className="text-sm leading-5 font-semibold text-white">
-                Contacto
-              </h2>
-              <ul className="flex flex-col gap-2.5 text-sm leading-5 text-white/85">
-                <li className="flex items-start gap-2.5">
-                  <Phone className="mt-0.5 size-4 shrink-0 text-brand-secondary" aria-hidden="true" />
-                  <span>{CONTACT_INFO.phone}</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Mail className="mt-0.5 size-4 shrink-0 text-brand-secondary" aria-hidden="true" />
-                  <span className="break-all">{CONTACT_INFO.email}</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-brand-secondary" aria-hidden="true" />
-                  <span>{CONTACT_INFO.address}</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h3 className="text-sm leading-5 font-semibold text-white">Síguenos</h3>
-              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                {CONTACT_INFO.socials.map((social) => (
-                  <li key={social.name}>
-                    <a
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClassName}
-                    >
-                      {social.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-xs leading-4 text-text-on-brand-soft">
-                {CONTACT_INFO.socials[0]?.handle}
-              </p>
-            </div>
-          </div>
+          <FooterContactColumn linkClassName={FOOTER_LINK_CLASS} />
         </div>
 
         {/* Barra legal inferior */}
