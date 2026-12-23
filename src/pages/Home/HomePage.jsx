@@ -1,5 +1,6 @@
 import FeaturedServicesSection from './components/FeaturedServicesSection'
 import HomeHero from './components/HomeHero'
+import OnlineBankingCta from './components/OnlineBankingCta'
 import QuickServicesStrip from './components/QuickServicesStrip'
 import VisionAndMetricsSection from './components/VisionAndMetricsSection'
 
@@ -14,6 +15,7 @@ export default function HomePage() {
       <QuickServicesStrip />
       <FeaturedServicesSection />
       <VisionAndMetricsSection />
+      <OnlineBankingCta />
     </div>
   )
 }
