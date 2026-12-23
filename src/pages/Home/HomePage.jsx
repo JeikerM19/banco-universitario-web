@@ -1,6 +1,7 @@
 import FeaturedServicesSection from './components/FeaturedServicesSection'
 import HomeHero from './components/HomeHero'
 import QuickServicesStrip from './components/QuickServicesStrip'
+import VisionAndMetricsSection from './components/VisionAndMetricsSection'
 
 /**
  * Vista institucional de Inicio (/).
@@ -12,6 +13,7 @@ export default function HomePage() {
       <HomeHero />
       <QuickServicesStrip />
       <FeaturedServicesSection />
+      <VisionAndMetricsSection />
     </div>
   )
 }
