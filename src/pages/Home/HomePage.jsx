@@ -1,4 +1,5 @@
 import HomeHero from './components/HomeHero'
+import QuickServicesStrip from './components/QuickServicesStrip'
 
 /**
  * Vista institucional de Inicio (/).
@@ -8,6 +9,7 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden bg-brand-background">
       <HomeHero />
+      <QuickServicesStrip />
     </div>
   )
 }
