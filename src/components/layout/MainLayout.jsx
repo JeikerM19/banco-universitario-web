@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom'
+import Footer from './Footer'
 import Navbar from './Navbar'
 import TopBar from './TopBar'
 
@@ -16,6 +17,7 @@ export default function MainLayout() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Outlet />
       </main>
+      <Footer />
     </div>
   )
 }
