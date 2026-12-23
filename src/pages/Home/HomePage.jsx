@@ -1,3 +1,4 @@
+import FeaturedServicesSection from './components/FeaturedServicesSection'
 import HomeHero from './components/HomeHero'
 import QuickServicesStrip from './components/QuickServicesStrip'
 
@@ -10,6 +11,7 @@ export default function HomePage() {
     <div className="overflow-x-hidden bg-brand-background">
       <HomeHero />
       <QuickServicesStrip />
+      <FeaturedServicesSection />
     </div>
   )
 }
