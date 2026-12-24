@@ -1,7 +1,7 @@
 import {
   ArrowLeftRight,
+  ArrowRight,
   Check,
-  ChevronRight,
   ReceiptText,
   Users,
 } from 'lucide-react'
@@ -12,28 +12,28 @@ import BrandIsotype from './BrandIsotype'
 const MOCKUP_ACTIONS = [
   { label: 'Transferir', to: BANKING_LINKS.login, Icon: ArrowLeftRight },
   { label: 'Movimientos', to: BANKING_LINKS.login, Icon: ReceiptText },
-  { label: 'Contactos', to: '/contacto', Icon: Users },
+  { label: 'Contactos', to: BANKING_LINKS.login, Icon: Users },
 ]
 
 /**
- * Tarjeta flotante de confirmación mostrada junto al mockup en el Hero.
+ * Tarjeta flotante de confirmación mostrada junto al mockup en el Hero (1281:3533).
  */
 export function TransferNotificationCard({ className = '' }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-brand-16 border border-surface-mint bg-brand-background px-4 py-3 shadow-lg ${className}`.trim()}
+      className={`flex items-center gap-3 rounded-brand-16 bg-brand-background px-4 py-3 shadow-[0_8px_24px_rgba(8,95,99,0.12)] ${className}`.trim()}
     >
       <span
         aria-hidden="true"
-        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-mint text-brand-primary"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-secondary/25 text-brand-primary/35"
       >
-        <Check size={18} strokeWidth={2.5} />
+        <Check size={17} strokeWidth={1.75} />
       </span>
       <div className="min-w-0">
-        <p className="text-sm leading-5 font-medium text-brand-primary">
+        <p className="text-sm leading-5 font-normal text-brand-primary/80">
           Transferencia enviada
         </p>
-        <p className="text-xs leading-4 text-brand-primary/75">
+        <p className="text-xs leading-4 font-normal text-brand-primary/70">
           Entre estudiantes · Sin comisión
         </p>
       </div>
@@ -42,30 +42,30 @@ export function TransferNotificationCard({ className = '' }) {
 }
 
 /**
- * Mockup interactivo del teléfono de Banca en Línea para el Hero principal.
+ * Mockup interactivo del teléfono de Banca en Línea para el Hero (1281:3499).
  */
 export default function OnlineBankingMockup({ className = '' }) {
   return (
     <aside
       aria-label="Vista previa de Banca en línea"
-      className={`w-full rounded-brand-20 border border-white/60 bg-brand-background p-2.5 shadow-xl lg:w-[196px] ${className}`.trim()}
+      className={`w-full rounded-brand-20 border border-surface-mint bg-brand-background p-2.5 shadow-[0_12px_32px_rgba(8,95,99,0.16)] lg:w-[184px] ${className}`.trim()}
     >
       {/* Cabecera del teléfono */}
-      <div className="flex items-center gap-2 rounded-brand-12 bg-brand-primary px-3 py-3 text-white">
-        <BrandIsotype className="h-5 w-auto shrink-0 text-brand-secondary" />
-        <span className="truncate text-xs leading-4 font-medium text-white/95">
+      <div className="flex items-center gap-2 rounded-brand-12 bg-brand-primary px-3 py-2.5 text-white">
+        <BrandIsotype className="w-6 shrink-0 text-brand-secondary/45" />
+        <span className="truncate text-xs leading-4 font-normal text-white/90">
           Banca en línea
         </span>
       </div>
 
       {/* Saldo disponible */}
-      <div className="mt-2 rounded-brand-12 bg-surface-mint px-3 py-2.5">
-        <p className="text-xs leading-4 text-brand-primary/80">
+      <div className="mt-2 rounded-brand-12 bg-brand-secondary/25 px-3 py-2">
+        <p className="text-xs leading-4 font-normal text-brand-primary/80">
           Saldo disponible
         </p>
         <p
           aria-label="Saldo oculto por seguridad"
-          className="mt-0.5 text-xl leading-7 tracking-[0.15em] text-brand-primary"
+          className="mt-0.5 text-2xl leading-8 font-normal tracking-[0.06em] text-brand-primary"
         >
           ••••••
         </p>
@@ -77,21 +77,23 @@ export default function OnlineBankingMockup({ className = '' }) {
           <Link
             key={label}
             to={to}
-            className="group flex min-h-11 items-center gap-2.5 rounded-brand-12 border border-surface-mint bg-brand-background px-2.5 py-1.5 text-brand-primary transition-colors hover:border-border-light hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary lg:min-h-[38px]"
+            className="group flex min-h-11 items-center gap-2.5 rounded-brand-12 border border-surface-mint bg-brand-background px-2 py-1 text-brand-primary transition-colors hover:border-border-light hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary lg:min-h-[38px]"
           >
             <span
               aria-hidden="true"
-              className="flex size-7 shrink-0 items-center justify-center rounded-brand-8 bg-surface-mint text-brand-primary transition-colors group-hover:bg-brand-secondary/25"
+              className="relative flex h-6 w-7 shrink-0 items-center justify-center"
             >
-              <Icon size={14} />
+              <BrandIsotype className="absolute inset-0 size-full text-brand-secondary/30 transition-colors group-hover:text-brand-secondary/45" />
+              <Icon size={12} strokeWidth={1.5} className="relative text-brand-primary/40" />
             </span>
-            <span className="flex-1 truncate text-xs leading-4 font-medium text-brand-primary/90">
+            <span className="flex-1 truncate text-xs leading-4 font-normal text-brand-primary/80">
               {label}
             </span>
-            <ChevronRight
-              size={14}
+            <ArrowRight
+              size={12}
+              strokeWidth={1.5}
               aria-hidden="true"
-              className="shrink-0 text-brand-primary/50 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+              className="shrink-0 text-brand-primary/25 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary/60"
             />
           </Link>
         ))}
