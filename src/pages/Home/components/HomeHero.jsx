@@ -62,8 +62,8 @@ export default function HomeHero() {
         {/* Columna derecha: fotografía con forma de isotipo + tarjeta + mockup (instancia única) */}
         <div className="relative lg:col-span-7">
           <div className="flex flex-col gap-4 lg:relative lg:block lg:min-h-[465px]">
-            {/* Fotografía principal con recorte de isotipo */}
-            <div className="relative overflow-hidden rounded-brand-24 lg:mr-10 lg:overflow-visible lg:rounded-none">
+            {/* Fotografía principal con recorte de isotipo (solo escritorio) */}
+            <div className="relative hidden lg:mr-10 lg:block">
               <svg
                 viewBox="0 0 78 64"
                 role="img"
@@ -75,9 +75,9 @@ export default function HomeHero() {
                     <path d={ISOTYPE_PATH} />
                   </clipPath>
                   <linearGradient id="hero-photo-tint" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="var(--color-brand-primary)" stopOpacity="0.35" />
-                    <stop offset="55%" stopColor="var(--color-brand-primary)" stopOpacity="0.15" />
-                    <stop offset="100%" stopColor="var(--color-brand-primary-hover)" stopOpacity="0.45" />
+                    <stop offset="0%" stopColor="var(--color-brand-primary)" stopOpacity="0.75" />
+                    <stop offset="55%" stopColor="var(--color-brand-primary)" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="var(--color-brand-primary)" stopOpacity="0.1" />
                   </linearGradient>
                 </defs>
                 <g clipPath="url(#hero-isotype-clip)">

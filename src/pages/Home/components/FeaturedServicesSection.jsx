@@ -46,7 +46,7 @@ export default function FeaturedServicesSection() {
       </p>
       <h2
         id="featured-services-heading"
-        className="mt-2 max-w-2xl text-[26px] leading-8 font-normal text-brand-primary md:text-[32px] md:leading-10 lg:text-[40px] lg:leading-[48px]"
+        className="mt-2 text-[26px] leading-8 font-normal text-brand-primary md:text-[32px] md:leading-10 lg:text-[40px] lg:leading-[48px]"
       >
         Un banco que entiende tu semana
       </h2>
