@@ -4,10 +4,7 @@ import ContactFormSuccess from './ContactFormSuccess'
 import { validateContactForm } from './contactFormValidation'
 
 const INITIAL_VALUES = { fullName: '', idNumber: '', email: '', message: '' }
-
-const LABEL_CLASS =
-  'block text-xs leading-4 font-normal tracking-wide text-brand-primary/80 uppercase'
-
+const LABEL_CLASS = 'block text-xs leading-4 font-normal tracking-wide text-brand-primary/80 uppercase'
 const BASE_INPUT_CLASS =
   'mt-2 w-full rounded-brand-8 border bg-surface-soft px-4 text-sm leading-5 font-normal text-text-primary placeholder:text-brand-primary/50 transition-colors focus:bg-brand-background focus:outline-2 focus:outline-offset-0'
 

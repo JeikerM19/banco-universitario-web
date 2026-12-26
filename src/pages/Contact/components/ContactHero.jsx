@@ -1,16 +1,6 @@
 import { Clock } from 'lucide-react'
 import { BANK_INFO, CONTACT_INFO } from '../../../data/institutionalData'
-
-const ISOTYPE_PATH =
-  'M1.3 41.1V19.5C1.3 9.2 6.8 0.4 20 0.4C38.5 0.4 55.2 1.8 66.2 7.2C73.4 11.2 77.5 18.6 77.5 24.1C77.5 29.8 73.1 35.8 64.5 40.9C50.4 49.4 33.4 63.4 16.5 63.4C7.2 63.4 1.3 56.8 1.3 46.8V41.1Z'
-
-function IsotypeMark({ className }) {
-  return (
-    <svg viewBox="0 0 78 64" fill="none" aria-hidden="true" className={className}>
-      <path d={ISOTYPE_PATH} fill="currentColor" />
-    </svg>
-  )
-}
+import ContactIsotype from './ContactIsotype'
 
 /**
  * Hero de la vista Contacto fiel a 4_Contacto_Desktop 1 (1281:3373)
@@ -24,14 +14,14 @@ export default function ContactHero() {
         className="relative overflow-hidden bg-brand-primary text-white"
       >
         {/* Isotipos decorativos sutiles a la izquierda (1281:3374 y 1281:3375) */}
-        <IsotypeMark className="pointer-events-none absolute -top-14 -left-14 w-80 text-white/5" />
-        <IsotypeMark className="pointer-events-none absolute top-28 left-10 w-48 text-brand-secondary/10" />
+        <ContactIsotype className="pointer-events-none absolute -top-14 -left-14 w-80 text-white/5" />
+        <ContactIsotype className="pointer-events-none absolute top-28 left-10 w-48 text-brand-secondary/10" />
 
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12">
           {/* Columna izquierda: eyebrow con isotipo, titular y descripción */}
           <div className="relative z-10 flex flex-col justify-center gap-5 px-5 pt-10 pb-14 md:px-8 md:pt-12 md:pb-16 lg:col-span-6 lg:py-16 lg:pr-10 lg:pl-12">
             <div className="flex items-center gap-2">
-              <IsotypeMark className="w-2.5 shrink-0 text-brand-secondary/60" />
+              <ContactIsotype className="w-2.5 shrink-0 text-brand-secondary/60" />
               <p className="text-xs leading-4 font-normal tracking-wider text-white/85 uppercase">
                 {BANK_INFO.name} · Canales oficiales
               </p>
