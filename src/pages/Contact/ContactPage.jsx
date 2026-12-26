@@ -1,3 +1,4 @@
+import CommunityAndSecuritySection from './components/CommunityAndSecuritySection'
 import ContactChannels from './components/ContactChannels'
 import ContactForm from './components/ContactForm'
 import ContactHero from './components/ContactHero'
@@ -21,6 +22,8 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+
+      <CommunityAndSecuritySection />
     </div>
   )
 }
