@@ -78,9 +78,9 @@ export default function ContactHero() {
         <div className="-mt-7 flex max-w-[500px] items-center gap-4 rounded-brand-16 border border-brand-primary/15 bg-brand-background/75 px-6 py-5 shadow-md backdrop-blur-xs lg:-mt-10">
           <span
             aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-brand-20 bg-brand-secondary/30 text-brand-primary/35"
+            className="flex size-10 shrink-0 items-center justify-center rounded-brand-20 bg-brand-secondary/30 text-brand-primary/20"
           >
-            <Clock size={20} strokeWidth={1.75} />
+            <Clock size={20} strokeWidth={1.5} />
           </span>
           <div className="min-w-0">
             <p className="text-xs leading-4 font-normal text-brand-primary/80">
