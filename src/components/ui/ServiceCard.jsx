@@ -45,7 +45,7 @@ export default function ServiceCard({
 
   return (
     <article
-      className={`flex h-full gap-6 rounded-brand-24 p-6 transition-colors duration-200 ${layoutClass} ${cardSurfaceClass} ${className}`.trim()}
+      className={`flex h-full gap-6 rounded-brand-24 p-6 transition-colors duration-200 lg:min-h-[298px] ${layoutClass} ${cardSurfaceClass} ${className}`.trim()}
     >
       {hasImage && (
         <div className="h-52 w-full shrink-0 overflow-hidden rounded-brand-20 sm:h-60 lg:h-auto lg:min-h-[248px] lg:w-[420px]">
