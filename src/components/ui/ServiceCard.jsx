@@ -24,11 +24,14 @@ export default function ServiceCard({
 
   const iconCircleClass = isFeatured
     ? 'bg-brand-secondary/30 text-white'
-    : 'bg-brand-secondary/30 text-brand-primary'
+    : 'bg-brand-secondary/30 text-brand-primary/25'
 
   const channelTextClass = isFeatured
-    ? 'text-surface-mint'
+    ? 'text-brand-secondary/80'
     : 'text-brand-primary/85'
+
+  const iconStrokeWidth = isFeatured ? 1.75 : 1.5
+  const arrowStrokeWidth = isFeatured ? 2 : 1.5
 
   const titleClass = isFeatured ? 'text-white' : 'text-brand-primary'
   const descriptionClass = isFeatured
@@ -66,15 +69,15 @@ export default function ServiceCard({
                 aria-hidden="true"
                 className={`flex size-9 shrink-0 items-center justify-center rounded-full ${iconCircleClass}`}
               >
-                <Icon size={18} strokeWidth={1.75} />
+                <Icon size={18} strokeWidth={iconStrokeWidth} />
               </span>
             )}
-            <span className={`text-sm leading-5 font-medium ${channelTextClass}`}>
+            <span className={`text-sm leading-5 font-normal ${channelTextClass}`}>
               {channelLabel}
             </span>
           </div>
 
-          <h3 className={`text-xl leading-7 font-medium md:text-2xl md:leading-8 ${titleClass}`}>
+          <h3 className={`text-xl leading-7 font-normal md:text-2xl md:leading-8 ${titleClass}`}>
             {title}
           </h3>
 
@@ -86,13 +89,13 @@ export default function ServiceCard({
         <Link
           to={ctaRoute}
           aria-label={`${ctaLabel}: ${title}`}
-          className={`group inline-flex min-h-11 w-fit items-center gap-3 rounded-brand-8 text-sm leading-5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${linkTextClass}`}
+          className={`group inline-flex min-h-11 w-fit items-center gap-3 rounded-brand-8 text-sm leading-5 font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${linkTextClass}`}
         >
           <span
             aria-hidden="true"
-            className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-1 ${iconCircleClass}`}
+            className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none ${iconCircleClass}`}
           >
-            <ArrowRight size={14} strokeWidth={2} />
+            <ArrowRight size={14} strokeWidth={arrowStrokeWidth} />
           </span>
           <span>{ctaLabel}</span>
         </Link>

@@ -1,11 +1,6 @@
 import Button from '../../../components/ui/Button'
 import { BANKING_LINKS } from '../../../data/institutionalData'
 
-const BANNER_GRADIENT = {
-  backgroundImage:
-    'linear-gradient(171deg, #002d30 0%, #085f63 60%, #087075 100%)',
-}
-
 /**
  * Banda CTA inferior full-bleed de la vista de Servicios (/servicios).
  * Reutiliza `Button` con enlaces hacia `/login` y `/registro`.
@@ -14,8 +9,7 @@ export default function ServicesCtaBanner() {
   return (
     <section
       aria-labelledby="services-cta-title"
-      className="w-full bg-brand-primary text-white"
-      style={BANNER_GRADIENT}
+      className="mb-12 w-full bg-linear-to-br from-brand-primary-hover via-brand-primary to-brand-primary text-white md:mb-14"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-8 md:py-14 lg:min-h-[220px] lg:px-12">
         <div className="flex max-w-[620px] flex-col gap-3 md:gap-4">

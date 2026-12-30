@@ -10,19 +10,6 @@ const SERVICE_ICONS = {
   becas: Wallet,
 }
 
-const SERVICE_DESCRIPTIONS = {
-  transferencias:
-    'El Banco Universitario ofrece un servicio de transferencias sin costo alguno, con el objetivo de facilitar el intercambio de dinero de manera rápida, segura y eficiente entre la comunidad estudiantil.',
-  matricula:
-    'Permite a los estudiantes universitarios pagar sus matrículas de manera rápida y sencilla. Servicio en línea disponible las 24 horas del día, los 7 días de la semana con comprobante descargable.',
-  depositos:
-    'Permite a los estudiantes realizar depósitos en efectivo de manera sencilla y cómoda en cualquiera de sus sucursales. Disponible 24/7 para que dispongas de tus recursos en cualquier momento.',
-  retiros:
-    'Realiza retiros de manera rápida y segura en cualquiera de las agencias del banco, con la total tranquilidad de que tus fondos están debidamente protegidos y asegurados.',
-  becas:
-    'Permite a los estudiantes universitarios cobrar sus asignaciones y becas de manera eficiente. Disponible en cualquiera de nuestras sucursales para acceder a los fondos de manera oportuna y directa.',
-}
-
 const SERVICE_MEDIA = {
   becas: {
     src: '/assets/photos/student-using-phone.webp',
@@ -50,15 +37,11 @@ export default function ServicesGrid({ catalogId = 'services-catalog' }) {
           {SERVICES.map((service) => {
             const media = SERVICE_MEDIA[service.id]
             const isWideCard = Boolean(media)
-            const cardService = {
-              ...service,
-              description: SERVICE_DESCRIPTIONS[service.id] ?? service.description,
-            }
 
             return (
               <ServiceCard
                 key={service.id}
-                service={cardService}
+                service={service}
                 icon={SERVICE_ICONS[service.id]}
                 featured={service.featured}
                 imageSrc={media?.src}

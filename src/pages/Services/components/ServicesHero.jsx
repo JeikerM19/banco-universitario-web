@@ -25,18 +25,22 @@ export default function ServicesHero({ catalogId = 'services-catalog' }) {
   return (
     <section
       aria-labelledby="services-hero-title"
-      className="w-full overflow-x-clip bg-gradient-to-r from-brand-primary via-[#0b5f63] to-[#0a4f52] text-white"
+      className="w-full overflow-x-clip bg-linear-to-r from-brand-primary to-brand-primary-hover text-white"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 py-12 md:px-8 md:py-14 lg:min-h-[420px] lg:grid-cols-2 lg:gap-12 lg:px-12 lg:py-0">
         <div className="flex flex-col items-start gap-5 lg:max-w-[560px] lg:py-10">
-          <div className="inline-flex items-center gap-2.5 rounded-brand-pill border border-white/15 bg-white/10 px-3.5 py-2 text-xs leading-4 font-medium tracking-wide text-white/90 uppercase sm:text-sm sm:leading-5 sm:normal-case sm:tracking-normal">
-            <GraduationCap size={16} aria-hidden="true" className="shrink-0" />
+          <div className="inline-flex items-center gap-2.5 rounded-brand-pill border border-white/15 bg-white/10 px-3.5 py-2 text-xs leading-4 font-normal tracking-wide text-white/90 uppercase sm:text-sm sm:leading-5 sm:normal-case sm:tracking-normal">
+            <GraduationCap
+              size={16}
+              aria-hidden="true"
+              className="shrink-0 text-brand-secondary/60"
+            />
             <span>PRODUCTOS Y SERVICIOS</span>
           </div>
 
           <h1
             id="services-hero-title"
-            className="text-[28px] leading-[34px] font-semibold text-white md:text-4xl md:leading-[44px] lg:text-[40px] lg:leading-[48px]"
+            className="text-[28px] leading-[34px] font-normal text-white md:text-4xl md:leading-[44px] lg:text-[40px] lg:leading-[48px]"
           >
             Servicios diseñados para universitarios
           </h1>
@@ -74,7 +78,7 @@ export default function ServicesHero({ catalogId = 'services-catalog' }) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-primary/70 via-brand-primary/90 to-brand-primary opacity-15"
+            className="pointer-events-none absolute inset-0 bg-linear-to-r from-brand-primary/70 via-brand-primary/90 to-brand-primary opacity-15"
           />
         </div>
       </div>
