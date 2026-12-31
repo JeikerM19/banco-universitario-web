@@ -14,7 +14,8 @@ export default function ServiceCard({
   ctaLabel = 'Ver servicio',
   className = '',
 }) {
-  const { title, description, channelLabel, ctaRoute } = service
+  const { title, summary, description, channelLabel, ctaRoute } = service
+  const displayDescription = summary ?? description
   const isFeatured = Boolean(featured)
   const hasImage = Boolean(imageSrc)
 
@@ -81,8 +82,8 @@ export default function ServiceCard({
             {title}
           </h3>
 
-          <p className={`text-base leading-6 ${descriptionClass}`}>
-            {description}
+          <p className={`text-sm leading-5 md:text-base md:leading-6 ${descriptionClass}`}>
+            {displayDescription}
           </p>
         </div>
 
